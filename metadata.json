@@ -1,0 +1,6 @@
+{
+  "name": "Generador de Contraseñas Seguras",
+  "description": "Una aplicación web para generar contraseñas seguras y aleatorias con filtros personalizables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
