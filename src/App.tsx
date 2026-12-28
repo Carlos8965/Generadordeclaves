@@ -164,7 +164,6 @@ export default function App() {
           <Toggle label="NÚMEROS (0-9)" active={includeNumbers} onChange={setIncludeNumbers} />
           <Toggle label="SÍMBOLOS (!@#$)" active={includeSymbols} onChange={setIncludeSymbols} />
         </div>
-
         <div className="mb-12">
           <label className="label-caps flex justify-between">
             LONGITUD: <span className="text-accent">{length}</span>
