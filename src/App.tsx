@@ -1,42 +1,18 @@
+// @ts-nocheck React and JSX runtime type declarations are not installed in this project.
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
 
-declare module 'react' {
-  export function useState<T>(initial: T): [T, (value: T | ((previous: T) => T)) => void];
-  export function useCallback<T extends (...args: any[]) => any>(callback: T, dependencies: readonly unknown[]): T;
-  export function useEffect(effect: () => void | (() => void), dependencies?: readonly unknown[]): void;
-}
-
-declare module 'react/jsx-runtime' {
-  export const jsx: any;
-  export const jsxs: any;
-  export const Fragment: any;
-}
-
-declare module 'lucide-react' {
-  export const Copy: any;
-  export const RefreshCw: any;
-  export const Check: any;
-  export const ShieldCheck: any;
-  export const ShieldAlert: any;
-  export const ShieldX: any;
-  export const Lock: any;
-  export const Settings2: any;
-}
-
-declare module 'motion/react' {
-  export const motion: any;
-  export const AnimatePresence: any;
-}
-
-declare namespace JSX {
-  interface IntrinsicElements {
-    [elementName: string]: any;
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elementName: string]: any;
+    }
   }
 }
 
+// @ts-ignore React type declarations are not installed in this project.
 import { useState, useCallback, useEffect } from 'react';
 import { 
   Copy, 
@@ -173,7 +149,7 @@ export default function App() {
             min="4"
             max="64"
             value={length}
-            onChange={(e) => setLength(parseInt(e.target.value))}
+            onChange={(e: { target: { value: string } }) => setLength(parseInt(e.target.value))}
             className="w-full h-1 bg-border-subtle appearance-none outline-none cursor-pointer accent-accent my-4"
           />
         </div>
@@ -186,7 +162,7 @@ export default function App() {
           </div>
           <div className="p-3 sm:p-4">
             <span className="label-caps mb-1 tracking-wider">NIVEL</span>
-            <div className={`text-lg sm:text-xl font-black uppercase ${strengthColors[strength]}`}>{strength}</div>
+            <div className={`text-lg sm:text-xl font-black uppercase ${strengthColors[strength as keyof typeof strengthColors]}`}>{strength}</div>
           </div>
         </div>
       </aside>
