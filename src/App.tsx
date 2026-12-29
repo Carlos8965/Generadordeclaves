@@ -153,18 +153,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-bg flex flex-col md:flex-row font-sans overflow-hidden">
+    <div className="min-h-dvh bg-brand-bg flex flex-col md:h-dvh md:flex-row font-sans">
       {/* Sidebar - Controls */}
-      <aside className="w-full md:w-80 lg:w-96 bg-sidebar-bg border-b md:border-b-0 md:border-r border-border-subtle p-8 flex flex-col shrink-0">
-        <label className="label-caps mb-6">Configuración de Seguridad</label>
+      <aside className="w-full md:w-80 lg:w-96 md:h-dvh md:overflow-y-auto bg-sidebar-bg border-b md:border-b-0 md:border-r border-border-subtle p-5 sm:p-8 flex flex-col shrink-0">
+        <label className="label-caps mb-4 sm:mb-6">Configuración de Seguridad</label>
         
-        <div className="space-y-1 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-x-6 mb-6 sm:mb-8">
           <Toggle label="MAYÚSCULAS (A-Z)" active={includeUppercase} onChange={setIncludeUppercase} />
           <Toggle label="MINÚSCULAS (a-z)" active={includeLowercase} onChange={setIncludeLowercase} />
           <Toggle label="NÚMEROS (0-9)" active={includeNumbers} onChange={setIncludeNumbers} />
           <Toggle label="SÍMBOLOS (!@#$)" active={includeSymbols} onChange={setIncludeSymbols} />
         </div>
-        <div className="mb-12">
+        <div className="mb-6 sm:mb-12">
           <label className="label-caps flex justify-between">
             LONGITUD: <span className="text-accent">{length}</span>
           </label>
@@ -180,39 +180,39 @@ export default function App() {
 
         {/* Stats Box */}
         <div className="mt-auto grid grid-cols-2 geometric-border">
-          <div className="p-4 border-r border-border-subtle">
+          <div className="p-3 sm:p-4 border-r border-border-subtle">
             <span className="label-caps mb-1 tracking-wider">ENTROPÍA</span>
-            <div className="text-2xl font-bold">{entropy}<span className="text-xs ml-1 text-text-dim">BITS</span></div>
+            <div className="text-xl sm:text-2xl font-bold">{entropy}<span className="text-xs ml-1 text-text-dim">BITS</span></div>
           </div>
-          <div className="p-4">
+          <div className="p-3 sm:p-4">
             <span className="label-caps mb-1 tracking-wider">NIVEL</span>
-            <div className={`text-xl font-black uppercase ${strengthColors[strength]}`}>{strength}</div>
+            <div className={`text-lg sm:text-xl font-black uppercase ${strengthColors[strength]}`}>{strength}</div>
           </div>
         </div>
       </aside>
 
       {/* Main Content - Output */}
-      <main className="flex-1 p-8 lg:p-20 flex flex-col justify-center items-center text-center">
+      <main className="flex-1 min-w-0 md:h-dvh md:overflow-y-auto p-5 sm:p-8 lg:p-12 xl:p-20 flex flex-col justify-center items-center text-center">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-2xl"
         >
           {/* Header */}
-          <div className="text-left mb-16">
-            <h1 className="text-5xl lg:text-7xl font-black leading-[0.8] tracking-tighter mb-4 italic">
+          <div className="text-left mb-10 sm:mb-16">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[0.9] sm:leading-[0.8] tracking-tighter mb-4 italic">
               CIFRADO<br />
               <span className="text-accent">HELPDESK</span>
             </h1>
-            <p className="text-text-dim text-lg tracking-wide uppercase font-medium">Generación de cadenas criptográficas para el departamento de helpdesk.</p>
+            <p className="text-text-dim text-sm sm:text-lg leading-relaxed tracking-wide uppercase font-medium">Generación de cadenas criptográficas para el departamento de helpdesk.</p>
           </div>
 
           {/* Password Box */}
-          <div className="w-full bg-surface border-2 border-accent p-8 md:p-12 mb-10 relative overflow-hidden group shadow-[0_0_50px_rgba(56,189,248,0.1)]">
+          <div className="w-full min-h-24 sm:min-h-32 bg-surface border-2 border-accent p-5 sm:p-8 md:p-12 mb-6 sm:mb-10 flex items-center justify-center relative overflow-hidden group shadow-[0_0_50px_rgba(56,189,248,0.1)]">
             <div className="absolute top-0 right-0 p-2 opacity-20 pointer-events-none uppercase text-[10px] tracking-widest font-mono">
               Cipher Gen v2.4.0
             </div>
-            <span className="text-accent font-mono text-xl md:text-3xl lg:text-4xl tracking-widest break-all block">
+            <span className="text-accent font-mono text-base sm:text-xl md:text-3xl lg:text-4xl tracking-wider sm:tracking-widest break-all block max-w-full">
               {password || '----------------'}
             </span>
           </div>
@@ -221,13 +221,13 @@ export default function App() {
           <div className="flex flex-col sm:flex-row gap-4 w-full">
             <button
               onClick={generatePassword}
-              className="flex-1 bg-accent hover:bg-accent-hover text-brand-bg font-black uppercase tracking-widest py-5 transition-all active:scale-[0.98] cursor-pointer"
+              className="flex-1 bg-accent hover:bg-accent-hover text-brand-bg font-black uppercase tracking-wider sm:tracking-widest py-4 sm:py-5 transition-all active:scale-[0.98] cursor-pointer"
             >
               Regenerar Clave
             </button>
             <button
               onClick={copyToClipboard}
-              className={`flex-1 border-2 border-border-subtle hover:border-text-dim text-white font-bold uppercase tracking-widest py-5 transition-all relative overflow-hidden group ${!password && 'opacity-50 cursor-not-allowed'}`}
+              className={`flex-1 border-2 border-border-subtle hover:border-text-dim text-white font-bold uppercase tracking-wider sm:tracking-widest py-4 sm:py-5 transition-all relative overflow-hidden group ${!password && 'opacity-50 cursor-not-allowed'}`}
             >
               <AnimatePresence mode="wait">
                 {copied ? (
@@ -249,7 +249,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="mt-20 text-border-subtle/50 text-[10px] tracking-[0.4em] uppercase w-full border-t border-border-subtle pt-6">
+          <div className="mt-12 sm:mt-20 text-border-subtle/50 text-[9px] sm:text-[10px] leading-relaxed tracking-[0.2em] sm:tracking-[0.4em] uppercase w-full border-t border-border-subtle pt-6">
             Modo de Cifrado Extremo // Generador de Entropía Activo
           </div>
         </motion.div>

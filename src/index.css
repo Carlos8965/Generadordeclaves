@@ -16,7 +16,11 @@
 
 @layer base {
   body {
-    @apply bg-brand-bg text-slate-50 antialiased overflow-hidden;
+    @apply bg-brand-bg text-slate-50 antialiased;
+  }
+
+  #root {
+    min-height: 100dvh;
   }
 }
 
